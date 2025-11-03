@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ética em Movimento</title>
+  <style>
+    body {
+      background-color: #f5e6c8;
+      font-family: 'Verdana', sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #333;
+      text-align: center;
+    }
+    .container {
+      width: 90%;
+      max-width: 800px;
+      background: #fff8e1;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #c87a2a;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.1em;
+      line-height: 1.6em;
+    }
+    .buttons {
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+    }
+    button {
+      background-color: #c87a2a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #a8641e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Ética em Movimento</h1>
+    <p id="texto">
+      Era uma vez um grupo de brinquedos muito especiais que adoravam brincar e aprender juntos!  
+      Um dia, o Woody e os seus amigos descobriram o que era Ética… e viveram uma grande aventura para aprender a fazer o bem!
+    </p>
+    <div class="buttons">
+      <button id="anterior">Anterior</button>
+      <button id="seguinte">Seguinte</button>
+    </div>
+  </div>
+
+  <script>
+    const paginas = [
+      "Era uma vez um grupo de brinquedos muito especiais que adoravam brincar e aprender juntos! Um dia, o Woody e os seus amigos descobriram o que era Ética… e viveram uma grande aventura para aprender a fazer o bem!",
+      "“A Ética é como uma bússola do coração! Ela ajuda-nos a escolher o que é certo, mesmo quando ninguém está a ver.” Ser ético é dizer a verdade, respeitar os outros e fazer o bem!",
+      "Sócrates acreditava que, quando sabemos o que é bom, escolhemos o que é certo! Foi ele quem dizia: “Conhece-te a ti mesmo!”",
+      "Um dia, Woody achou o chapéu do Buzz perdido no quarto. Ele podia ficar com ele… ou devolver. E decidiu devolver — porque ser ético é fazer o que é justo!",
+      "O Senhor Cabeça de Batata ouviu um boato: 'O Andy vai deitar fora todos os brinquedos!' Mas era uma fake news! A Jessie foi confirmar e descobriu que não era verdade. Aprenderam que devemos pensar e verificar antes de acreditar!",
+      "Bo Peep decidiu ajudar os brinquedos perdidos a encontrar novos lares. Ela fazia isso por amor, sem esperar nada em troca. Isso chama-se voluntariado — ajudar porque o coração quer!",
+      "Todos os brinquedos aprenderam que ser ético é ser amigo, verdadeiro e justo! Quando ajudamos, dizemos a verdade e respeitamos os outros, o mundo fica mais feliz!",
+      "Tal como o Woody, o Buzz e a Bo Peep, tu também podes ser um Herói da Ética! Basta fazer o que é certo, ajudar quem precisa e espalhar bondade!",
+      "A Ética começa com pequenas ações. O que podes fazer hoje para deixar alguém feliz?"
+    ];
+    
+    let indice = 0;
+    const texto = document.getElementById('texto');
+    const anterior = document.getElementById('anterior');
+    const seguinte = document.getElementById('seguinte');
+
+    function atualizarTexto() {
+      texto.textContent = paginas[indice];
+      anterior.disabled = indice === 0;
+      seguinte.disabled = indice === paginas.length - 1;
+    }
+
+    anterior.addEventListener('click', () => {
+      if (indice > 0) { indice--; atualizarTexto(); }
+    });
+
+    seguinte.addEventListener('click', () => {
+      if (indice < paginas.length - 1) { indice++; atualizarTexto(); }
+    });
+
+    atualizarTexto();
+  </script>
+</body>
+</html>
